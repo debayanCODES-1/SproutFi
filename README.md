@@ -1,36 +1,16 @@
-## SproutFi web demo
+# SproutFi
+
+[Open SproutFi](https://debayancodes-1.github.io/SproutFi/) · [Devnet lab and testing](DEVNET.md)
 
 Run `npm ci` and `npm run dev` with Node.js 24. Use `npm run build` to generate the static site in `dist/` and `npm run preview` to preview it.
 
-The explorer uses fictional listings and a sample $100 minimum. Bookmarks and simulated allocations stay in browser storage across wallet changes. Connecting Phantom is optional and only displays a public address. The architecture below is a proposal. This repository does not implement on-chain programs, identity checks or investment transactions.
+The browser demo uses fictional listings, local allocations and a sample $100 minimum. Devnet lab independently checks for the test deployment and offers Phantom signing only for test transactions. See programs/sprout for the Anchor program and tests/validator.js for local validator checks.
 
-<div align="center">
+![SproutFi artwork](public/c.webp)
 
-<!-- 3D Isometric Animated SVG Hero Banner -->
-<img src="./assets/sproutfi-3d-banner.svg" alt="SproutFi 3D Solana Architecture" width="100%" />
+## Original design proposal
 
-<br />
-
-<!-- 3D-Styled Status & Tech Badges -->
-<p>
-  <a href="#-architecture-explorer"><img src="https://shields.io" alt="Solana Token-2022" /></a>
-  <a href="#-smart-contract-inspector"><img src="https://shields.io" alt="Anchor Framework" /></a>
-  <a href="#-dual-rail-compliance"><img src="https://shields.io" alt="Transfer Hooks" /></a>
-  <a href="#-quickstart-walkthrough"><img src="https://shields.io" alt="Minimum Ticket" /></a>
-</p>
-
-<!-- Animated Typing Terminal SVG -->
-<a href="#-quickstart-walkthrough">
-  <img src="https://demolab.com" alt="Animated CLI Walkthrough" />
-</a>
-
-<br />
-
-[**Explore Smart Contracts**](#-interactive-smart-contract-inspector) • [**Dual-Rail Legal Model**](#-dual-rail-compliance-architecture) • [**Quickstart Setup**](#-quickstart-walkthrough) • [**Cap-Table Indexer**](#-off-chain-indexer--founder-portal)
-
-</div>
-
----
+The following describes planned features. See [implementation limits](DEVNET.md#limits) for what the test program supports today.
 
 ## 🌱 Why SproutFi?
 
@@ -67,5 +47,4 @@ Enforces securities compliance at the protocol level on **every** wallet-to-wall
    ├── [1] kyc_registry ID     (cross-program verification target)
    ├── [2] sender_passport     ([b"passport", source_owner])
    └── [3] receiver_passport   ([b"passport", destination_owner])
-
-
+  ```

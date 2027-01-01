@@ -192,7 +192,7 @@ phantom?.on("accountChanged", updateWallet);
 function wallet() {
   show(
     "Connect wallet",
-    `<p>Optional read-only connection. SproutFi displays your public address. No signatures or transfers are requested.</p><button id="connect" class="primary">${phantom?.publicKey ? "Disconnect" : "Connect Phantom"}</button><p role="status"></p><button data-view="portfolio">Continue with demo →</button>`,
+    `<p>Connecting displays your public address. Only the Devnet lab requests test transactions.</p><button id="connect" class="primary">${phantom?.publicKey ? "Disconnect" : "Connect Phantom"}</button><p role="status"></p><button data-view="devnet" class="primary">Open Devnet lab</button><button data-view="portfolio">Continue with demo →</button>`,
   );
   const status = $("[role=status]");
   if (phantom?.publicKey) status.textContent = phantom.publicKey.toString();
@@ -226,7 +226,7 @@ document.onclick = (e) => {
       el.id === "menu" && !$("nav").classList.contains("open"),
     ),
   );
-  if (view) ({ guide, protocol, portfolio, wallet })[view]();
+  if (view) ({ guide, protocol, portfolio, wallet, devnet })[view]();
   if (close !== undefined) modal.close();
   if (id !== undefined) detail(id);
   if (save !== undefined) {
@@ -258,4 +258,19 @@ if (
       "deg)";
     card.onpointerleave = () => (card.style.transform = "");
   };
+}
+import { Buffer } from "buffer";
+window.Buffer ??= Buffer;
+async function devnet() {
+  show(
+    "Devnet lab",
+    '<p>Test assets only. Use a Devnet wallet. Transactions require approval in Phantom.</p><div id="lab">Loading…</div>',
+  );
+  const root = $("#lab");
+  try {
+    const { lab } = await import("./devnet.js");
+    await lab(root, phantom);
+  } catch {
+    root.textContent = "Could not load Devnet. Please retry.";
+  }
 }
