@@ -26,3 +26,14 @@ jobs:
             target/deploy/sprout.so
             Cargo.lock
       - run: cargo test --lib
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm ci && npm run build
+      - name: Validator lifecycle
+        run: |
+          export PATH="$PWD/solana-release/bin:$PATH"
+          solana-test-validator --quiet --bpf-program E4qWRQewZZJf3UjRXV7eoa5asLnhEa1DYzjF3xpurQQA target/deploy/sprout.so > validator.log 2>&1 &
+          trap 'kill $! || true' EXIT
+          for i in {1..60}; do solana cluster-version -ul && break; sleep 1; done
+          node tests/validator.js || { tail -50 validator.log; exit 1; }
