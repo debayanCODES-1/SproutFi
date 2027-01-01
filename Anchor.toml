@@ -1,0 +1,6 @@
+[programs.devnet]
+sprout = "E4qWRQewZZJf3UjRXV7eoa5asLnhEa1DYzjF3xpurQQA"
+
+[provider]
+cluster = "Devnet"
+wallet = "~/.config/solana/id.json"
