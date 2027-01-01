@@ -1,3 +1,9 @@
+## SproutFi web demo
+
+Run `npm ci` and `npm run dev` with Node.js 24. Use `npm run build` to generate the static site in `dist/` and `npm run preview` to preview it.
+
+The explorer uses fictional listings and a sample $100 minimum. Bookmarks and simulated allocations stay in browser storage across wallet changes. Connecting Phantom is optional and only displays a public address. The architecture below is a proposal. This repository does not implement on-chain programs, identity checks or investment transactions.
+
 <div align="center">
 
 <!-- 3D Isometric Animated SVG Hero Banner -->
@@ -61,4 +67,5 @@ Enforces securities compliance at the protocol level on **every** wallet-to-wall
    ├── [1] kyc_registry ID     (cross-program verification target)
    ├── [2] sender_passport     ([b"passport", source_owner])
    └── [3] receiver_passport   ([b"passport", destination_owner])
+
 

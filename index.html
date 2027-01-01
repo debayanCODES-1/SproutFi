@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SproutFi — Explore Series A startups</title>
+    <link rel="icon" href="./sprout.svg" />
+  </head>
+  <body>
+    <div class="sky">
+      <div class="art"></div>
+      <header>
+        <a class="brand" href="./"><img src="./sprout.svg" alt="" />SproutFi</a>
+        <nav>
+          <a href="#explore">Explore</a
+          ><button data-view="guide">How it works</button
+          ><button data-view="portfolio">Portfolio</button
+          ><button data-view="protocol">
+            Protocol <i data-lucide="chevron-down"></i>
+          </button>
+        </nav>
+        <button class="primary wallet" data-view="wallet">
+          <i data-lucide="wallet"></i><span>Connect wallet</span></button
+        ><button id="menu" aria-label="Toggle navigation" aria-expanded="false">
+          <i data-lucide="menu"></i>
+        </button>
+      </header>
+      <main>
+        <div class="badge">
+          <svg width="19" height="16" viewBox="0 0 19 16">
+            <linearGradient id="sol" x2="0" y2="1">
+              <stop stop-color="#00e8a9" />
+              <stop offset="1" stop-color="#923bff" />
+            </linearGradient>
+            <path
+              fill="url(#sol)"
+              d="M0 4l4-4h15l-4 4zm0 2h15l4 4H4zm0 10 4-4h15l-4 4z"
+            /></svg
+          >Built on Solana
+        </div>
+        <h1>Invest in the<br /><em>next big thing.</em></h1>
+        <p>
+          Explore fractional investing in Series A startups<br class="wide" />
+          from $100 in this Solana demo.
+        </p>
+        <div class="actions">
+          <a class="primary" href="#explore"
+            >Explore startups <i data-lucide="arrow-up-right"></i></a
+          ><button data-view="guide">
+            <i data-lucide="circle-play"></i>How it works
+          </button>
+        </div>
+      </main>
+    </div>
+    <section id="explore">
+      <div class="row">
+        <h2>Featured startups</h2>
+        <button id="all">View all <i data-lucide="arrow-right"></i></button>
+      </div>
+      <div id="filters" hidden>
+        <input
+          type="search"
+          placeholder="Search by name or sector"
+          aria-label="Search startups"
+        /><select aria-label="Filter by sector">
+          <option value="">All sectors</option>
+        </select>
+      </div>
+      <div id="cards"></div>
+      <p class="note">
+        Demo listings · All companies and figures are fictional. No real
+        investments or transfers.
+      </p>
+    </section>
+    <footer>
+      <a class="brand" href="./"><img src="./sprout.svg" alt="" />SproutFi</a
+      ><button data-view="portfolio">Portfolio</button
+      ><a href="https://github.com/debayanCODES-1/SproutFi">GitHub ↗</a>
+    </footer>
+    <dialog aria-labelledby="title"></dialog>
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>
